@@ -1,30 +1,35 @@
 const ratingCard = document.querySelector(".rating-card");
-const ratingButtons = document.querySelectorAll(".rating-card__option");
 const ratingSubmitButton = document.querySelector(".rating-card__submit");
 const thankYouCard = document.querySelector(".thank-you-card");
 const thankYouValue = document.querySelector(".thank-you-card__value");
 const ratingCardError = document.querySelector(".rating-card__error");
 const thankYouTitle = document.querySelector(".thank-you-card__title");
+const ratingOptions = document.querySelector(".rating-card__options");
 
 const state = {
-    selectedRating: null
-}
+    selectedRating: null,
+    selectedButton: null
+};
 
-ratingButtons.forEach((button, index) => {
-    button.addEventListener("click", () => {
+ratingOptions.addEventListener("click", (event) => {
+    const button = event.target.closest(".rating-card__option");
 
-        ratingButtons.forEach((item) => {
-            item.classList.remove("rating-card__option--active");
-            item.setAttribute("aria-pressed", "false");
-        });
+    if (!button) {
+        return;
+    }
 
-        button.classList.add("rating-card__option--active");
-        button.setAttribute("aria-pressed", "true");
+    if (state.selectedButton !== null) {
+        state.selectedButton.classList.remove("rating-card__option--active");
+        state.selectedButton.setAttribute("aria-pressed", "false");
+    }
 
-        state.selectedRating = index + 1;
+    button.classList.add("rating-card__option--active");
+    button.setAttribute("aria-pressed", "true");
 
-        ratingCardError.textContent = "";
-    });
+    state.selectedRating = Number(button.value);
+    state.selectedButton = button;
+
+    ratingCardError.textContent = "";
 });
 
 ratingSubmitButton.addEventListener("click", () => {

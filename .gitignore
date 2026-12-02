@@ -33,6 +33,10 @@ npm-debug.log*
 *.swp
 *.swo
 
+# AI assistant instructions
+AGENTS.md
+CLAUDE.md
+
 # Misc
 *.log
 *.pem

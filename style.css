@@ -130,3 +130,17 @@ body {
     align-self: center;
     margin-bottom: 16px;
 }
+@media (max-width: 380px) {
+    .rating-card__options {
+        gap: 12px;
+    }
+    .rating-card__option {
+        min-width: 44px;
+    }
+    .card {
+        padding: 32px 12px;
+    }
+    main {
+        padding: 24px 12px;
+    }
+}
